@@ -886,6 +886,7 @@ MonoBehaviour:
   - {fileID: 1038539476}
   - {fileID: 1404033600}
   _distanciaAviso: 20
+  _tempoProcura: 2
   _movimentoCalmo:
     AtualizacoesPorSegundo: 2
     Velocidade: 3.5
@@ -2380,6 +2381,7 @@ MonoBehaviour:
   - {fileID: 633599738}
   - {fileID: 556381169}
   _distanciaAviso: 20
+  _tempoProcura: 2
   _movimentoCalmo:
     AtualizacoesPorSegundo: 2
     Velocidade: 3.5
@@ -3237,6 +3239,7 @@ MonoBehaviour:
   - {fileID: 113422347}
   - {fileID: 226083637}
   _distanciaAviso: 20
+  _tempoProcura: 2
   _movimentoCalmo:
     AtualizacoesPorSegundo: 2
     Velocidade: 3.5
@@ -7539,6 +7542,7 @@ MonoBehaviour:
   - {fileID: 903231236}
   - {fileID: 1189219278}
   _distanciaAviso: 20
+  _tempoProcura: 2
   _movimentoCalmo:
     AtualizacoesPorSegundo: 2
     Velocidade: 3.5

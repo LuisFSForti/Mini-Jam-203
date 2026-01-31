@@ -20,7 +20,7 @@ public class Pathfinding_Guarda : MonoBehaviour
 
     [SerializeField] private List<Transform> _posicoes;
 
-    [SerializeField] private float _distanciaAviso;
+    [SerializeField] private float _distanciaAviso, _tempoProcura;
 
     [SerializeField] private ConfiguracoesMovimento _movimentoCalmo, _movimentoAlerta, _movimentoPerseguindo;
 
@@ -125,7 +125,7 @@ public class Pathfinding_Guarda : MonoBehaviour
 
         _alvoAtual = posicaoJogador;
 
-        _fimPerseguicao = Time.time + tempoPerseguicao;
+        _fimPerseguicao = Time.time + tempoPerseguicao + _tempoProcura;
 
         TrocarEstado(EstadosGuarda.Perseguindo);
     }
