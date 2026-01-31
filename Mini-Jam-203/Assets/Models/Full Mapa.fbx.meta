@@ -7,6 +7,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: Main Server Floor
+    second: {fileID: 2100000, guid: 34bf085f920b39044b31da82b09b841e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Server Base
     second: {fileID: 2100000, guid: 8da279349d251e446b6263db3bb204fe, type: 2}
   - first:
