@@ -33,7 +33,12 @@ public class Movimento : MonoBehaviour
     {
         Vector2 input = moveAction.ReadValue<Vector2>();
         
-        rb.linearVelocity = new Vector3(input.x, 0, input.y) * VelocidadeAtual();
+        Vector3 direcao = transform.forward * input.y + transform.right * input.x;
+        
+        if (direcao.magnitude > 1f)
+            direcao.Normalize();
+        
+        rb.linearVelocity = new Vector3(direcao.x, rb.linearVelocity.y, direcao.z) * VelocidadeAtual();
     }
 
     float VelocidadeAtual()

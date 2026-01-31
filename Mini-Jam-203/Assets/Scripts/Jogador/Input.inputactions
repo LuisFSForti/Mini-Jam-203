@@ -1,6 +1,6 @@
 {
     "version": 1,
-    "name": "Move",
+    "name": "Input",
     "maps": [
         {
             "name": "Player",
@@ -32,6 +32,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "Visao",
+                    "type": "Value",
+                    "id": "9ea31bd3-2fd4-482f-8a12-2e2284593d8b",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
                 }
             ],
             "bindings": [
@@ -109,6 +118,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "MoverRapido",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "d3a38cf3-9ed9-4a5d-93da-f2aaf0861ecb",
+                    "path": "<Mouse>/delta",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Visao",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
