@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -13,6 +14,8 @@ public class Movimento : MonoBehaviour
     [SerializeField] private float velocidadeRapido;
     [SerializeField] private float somEmitidoRapido;
     
+    [Header("Apenas olhe")]
+    [SerializeField]private float somSendoEmitido;
     private Rigidbody rb;
     private PlayerInput playerInput;
     private InputAction moveAction;
@@ -46,13 +49,23 @@ public class Movimento : MonoBehaviour
         switch (walkSlowAction.IsPressed(), walkFastAction.IsPressed())
         {
             case (false, false):
+                somSendoEmitido = somEmitidoNormal;
                 return velocidadeNormal;
             case (true, false):
+                somSendoEmitido = somEmitidoLentol;
                 return velocidadeLento;
             case (false, true):
+                somSendoEmitido = somEmitidoRapido;
                 return velocidadeRapido;
             case (true, true):
+                somSendoEmitido = somEmitidoNormal;
                 return velocidadeNormal;
         }
+    }
+
+    void OnDrawGizmos()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, somSendoEmitido);
     }
 }
