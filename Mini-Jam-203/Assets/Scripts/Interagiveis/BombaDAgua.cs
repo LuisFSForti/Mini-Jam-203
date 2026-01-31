@@ -2,8 +2,10 @@ using UnityEngine;
 
 public class BombaDAgua : MonoBehaviour, IInteractable
 {
+    [SerializeField] private GameRule gameRule;
+    
     public void Interact()
     {
-        Debug.Log("Interact");
+        gameRule.Progresso();
     }
 }
