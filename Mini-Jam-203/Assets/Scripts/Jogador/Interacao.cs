@@ -5,6 +5,7 @@ public class Interacao : MonoBehaviour
 {
     [SerializeField] private float distanciaInteracao;
     [SerializeField] private Transform cameraTransform;
+    [SerializeField] private GameObject indicador;
     
     private PlayerInput _playerInput;
     private InputAction _interacaoAction;
@@ -20,7 +21,22 @@ public class Interacao : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        Ray ray = new Ray(cameraTransform.position, cameraTransform.forward);
+        RaycastHit hit;
         
+        if (Physics.Raycast(ray, out hit, distanciaInteracao))
+        {
+            IInteractable interactable = hit.collider.GetComponent<IInteractable>();
+            
+            if (interactable != null)
+            {
+                indicador.SetActive(true);
+            }
+            else
+            {
+                indicador.SetActive(false);
+            }
+        }
     }
 
     public void OnInteract(InputAction.CallbackContext context)
