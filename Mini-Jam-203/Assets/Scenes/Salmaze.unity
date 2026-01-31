@@ -833,6 +833,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameRule
   temperaturaInicial: 60
   temperaturaDelta: 15
+  temperaturaFinal: 0
+  velocidadeTemperatura: 0.7
   temperaturaText: {fileID: 1940229345}
   colors:
   - {r: 0.81886786, g: 0.7895122, b: 0.7895122, a: 1}
@@ -1364,8 +1366,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -177.50494, y: -42.860992}
-  m_SizeDelta: {x: 355.01, y: 85.72101}
+  m_AnchoredPosition: {x: -195.90814, y: -68.10263}
+  m_SizeDelta: {x: 391.8164, y: 136.2043}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1940229345
 MonoBehaviour:

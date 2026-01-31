@@ -5,33 +5,53 @@ using System.Collections.Generic;
 
 public class GameRule : MonoBehaviour
 {
-    [SerializeField] private int temperaturaInicial;
-    [SerializeField] private int temperaturaDelta;
+    [SerializeField] private float temperaturaInicial;
+    [SerializeField] private float temperaturaDelta;
+    [SerializeField] private float temperaturaFinal;
+    private float temperaturaAtual;
+    [SerializeField] private float velocidadeTemperatura;
     [SerializeField] private TMP_Text temperaturaText;
     [SerializeField] private List<Color> colors;
+    private int _count = 0;
 
     void Start()
     {
-        temperaturaText.text = $"Temperatura dos servidores: {temperaturaInicial.ToString()}\u00b0C";
+        temperaturaAtual = temperaturaInicial;
         temperaturaText.color = colors[0];
+        StartCoroutine(Cores());
+        StartCoroutine(VariarTemperatura());
+    }
+
+    void Update()
+    {
+        temperaturaText.text = $"Temperatura dos servidores: {temperaturaAtual.ToString("F1")}\u00b0C";
     }
     
     public void Progresso()
     {
+        Debug.Log("Progreso");
         temperaturaInicial += temperaturaDelta;
-        temperaturaText.text = $"Temperatura dos servidores: {temperaturaInicial.ToString()}\u00b0C";
-        temperaturaText.color = colors[colors.IndexOf(temperaturaText.color) + 1];
-        
-        if(colors.IndexOf(temperaturaText.color) == colors.Count - 1)
+        StartCoroutine(AumentarTemperatura(temperaturaInicial));
+        _count++;
+        if (_count == 3)
         {
-            TemperaturaMaxima();
+            UltimaInteracao();
         }
     }
 
-    public void TemperaturaMaxima()
+    public void UltimaInteracao()
     {
-        StartCoroutine(PiscarTexto());
-        Debug.Log("Seja la oq acontecer no final");
+        Debug.Log("Ultima interacao");
+        StartCoroutine(AumentarTemperatura(150));
+    }
+    
+    private IEnumerator AumentarTemperatura(float newTemperatura)
+    {
+        while (temperaturaAtual < newTemperatura)
+        {
+            temperaturaAtual++;
+            yield return new WaitForSeconds(velocidadeTemperatura);
+        }
     }
 
     private IEnumerator PiscarTexto()
@@ -42,6 +62,28 @@ public class GameRule : MonoBehaviour
             yield return new WaitForSeconds(0.1f);
             temperaturaText.gameObject.SetActive(true);
             yield return new WaitForSeconds(0.2f);
+        }
+    }
+
+    private IEnumerator Cores()
+    {
+        yield return new WaitUntil(() => temperaturaAtual >= 74f);
+        temperaturaText.color = colors[1];
+        yield return new WaitUntil(() => temperaturaAtual >= 89f);
+        temperaturaText.color = colors[2];
+        yield return new WaitUntil(() => temperaturaAtual >= 104f);
+        temperaturaText.color = colors[3];
+        StartCoroutine(PiscarTexto());
+    }
+    
+    private IEnumerator VariarTemperatura()
+    {
+        while (true)
+        {
+            yield return new WaitForSeconds(3f);
+            temperaturaAtual += Random.Range(0, 4)/10f;
+            yield return new WaitForSeconds(3f);
+            temperaturaAtual -= Random.Range(0, 4)/10f;
         }
     }
 }
