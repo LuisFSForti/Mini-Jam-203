@@ -31,12 +31,11 @@ public class Interacao : MonoBehaviour
             if (interactable != null)
             {
                 indicador.SetActive(true);
-            }
-            else
-            {
-                indicador.SetActive(false);
+                return;
             }
         }
+        
+        indicador.SetActive(false);
     }
 
     public void OnInteract(InputAction.CallbackContext context)

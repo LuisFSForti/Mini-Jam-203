@@ -120,6 +120,15 @@ public partial class @Input: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
+                    ""name"": ""Interacao"",
+                    ""type"": ""Button"",
+                    ""id"": ""5cf261f7-d18f-4cef-9e34-81a5b9319c98"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
                     ""name"": ""Visao"",
                     ""type"": ""Value"",
                     ""id"": ""9ea31bd3-2fd4-482f-8a12-2e2284593d8b"",
@@ -129,9 +138,18 @@ public partial class @Input: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": true
                 },
                 {
-                    ""name"": ""Interacao"",
+                    ""name"": ""OlharEsquerda"",
                     ""type"": ""Button"",
-                    ""id"": ""5cf261f7-d18f-4cef-9e34-81a5b9319c98"",
+                    ""id"": ""feb06601-f8e7-4265-9f69-1a21d2af3b8e"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""OlharDireita"",
+                    ""type"": ""Button"",
+                    ""id"": ""ef294e5a-2b41-44ce-84ab-c8446b4f9575"",
                     ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
@@ -237,6 +255,28 @@ public partial class @Input: IInputActionCollection2, IDisposable
                     ""action"": ""Interacao"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""6d1a1df1-b8b9-4b1c-a7ad-df10cf350642"",
+                    ""path"": ""<Keyboard>/q"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""OlharEsquerda"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""a273e0ec-7b93-47c6-a416-e135921c4a73"",
+                    ""path"": ""<Keyboard>/e"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""OlharDireita"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -248,8 +288,10 @@ public partial class @Input: IInputActionCollection2, IDisposable
         m_Player_Move = m_Player.FindAction("Move", throwIfNotFound: true);
         m_Player_MoverLento = m_Player.FindAction("MoverLento", throwIfNotFound: true);
         m_Player_MoverRapido = m_Player.FindAction("MoverRapido", throwIfNotFound: true);
-        m_Player_Visao = m_Player.FindAction("Visao", throwIfNotFound: true);
         m_Player_Interacao = m_Player.FindAction("Interacao", throwIfNotFound: true);
+        m_Player_Visao = m_Player.FindAction("Visao", throwIfNotFound: true);
+        m_Player_OlharEsquerda = m_Player.FindAction("OlharEsquerda", throwIfNotFound: true);
+        m_Player_OlharDireita = m_Player.FindAction("OlharDireita", throwIfNotFound: true);
     }
 
     ~@Input()
@@ -333,8 +375,10 @@ public partial class @Input: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Move;
     private readonly InputAction m_Player_MoverLento;
     private readonly InputAction m_Player_MoverRapido;
-    private readonly InputAction m_Player_Visao;
     private readonly InputAction m_Player_Interacao;
+    private readonly InputAction m_Player_Visao;
+    private readonly InputAction m_Player_OlharEsquerda;
+    private readonly InputAction m_Player_OlharDireita;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -359,13 +403,21 @@ public partial class @Input: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @MoverRapido => m_Wrapper.m_Player_MoverRapido;
         /// <summary>
+        /// Provides access to the underlying input action "Player/Interacao".
+        /// </summary>
+        public InputAction @Interacao => m_Wrapper.m_Player_Interacao;
+        /// <summary>
         /// Provides access to the underlying input action "Player/Visao".
         /// </summary>
         public InputAction @Visao => m_Wrapper.m_Player_Visao;
         /// <summary>
-        /// Provides access to the underlying input action "Player/Interacao".
+        /// Provides access to the underlying input action "Player/OlharEsquerda".
         /// </summary>
-        public InputAction @Interacao => m_Wrapper.m_Player_Interacao;
+        public InputAction @OlharEsquerda => m_Wrapper.m_Player_OlharEsquerda;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/OlharDireita".
+        /// </summary>
+        public InputAction @OlharDireita => m_Wrapper.m_Player_OlharDireita;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -401,12 +453,18 @@ public partial class @Input: IInputActionCollection2, IDisposable
             @MoverRapido.started += instance.OnMoverRapido;
             @MoverRapido.performed += instance.OnMoverRapido;
             @MoverRapido.canceled += instance.OnMoverRapido;
-            @Visao.started += instance.OnVisao;
-            @Visao.performed += instance.OnVisao;
-            @Visao.canceled += instance.OnVisao;
             @Interacao.started += instance.OnInteracao;
             @Interacao.performed += instance.OnInteracao;
             @Interacao.canceled += instance.OnInteracao;
+            @Visao.started += instance.OnVisao;
+            @Visao.performed += instance.OnVisao;
+            @Visao.canceled += instance.OnVisao;
+            @OlharEsquerda.started += instance.OnOlharEsquerda;
+            @OlharEsquerda.performed += instance.OnOlharEsquerda;
+            @OlharEsquerda.canceled += instance.OnOlharEsquerda;
+            @OlharDireita.started += instance.OnOlharDireita;
+            @OlharDireita.performed += instance.OnOlharDireita;
+            @OlharDireita.canceled += instance.OnOlharDireita;
         }
 
         /// <summary>
@@ -427,12 +485,18 @@ public partial class @Input: IInputActionCollection2, IDisposable
             @MoverRapido.started -= instance.OnMoverRapido;
             @MoverRapido.performed -= instance.OnMoverRapido;
             @MoverRapido.canceled -= instance.OnMoverRapido;
-            @Visao.started -= instance.OnVisao;
-            @Visao.performed -= instance.OnVisao;
-            @Visao.canceled -= instance.OnVisao;
             @Interacao.started -= instance.OnInteracao;
             @Interacao.performed -= instance.OnInteracao;
             @Interacao.canceled -= instance.OnInteracao;
+            @Visao.started -= instance.OnVisao;
+            @Visao.performed -= instance.OnVisao;
+            @Visao.canceled -= instance.OnVisao;
+            @OlharEsquerda.started -= instance.OnOlharEsquerda;
+            @OlharEsquerda.performed -= instance.OnOlharEsquerda;
+            @OlharEsquerda.canceled -= instance.OnOlharEsquerda;
+            @OlharDireita.started -= instance.OnOlharDireita;
+            @OlharDireita.performed -= instance.OnOlharDireita;
+            @OlharDireita.canceled -= instance.OnOlharDireita;
         }
 
         /// <summary>
@@ -495,6 +559,13 @@ public partial class @Input: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnMoverRapido(InputAction.CallbackContext context);
         /// <summary>
+        /// Method invoked when associated input action "Interacao" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnInteracao(InputAction.CallbackContext context);
+        /// <summary>
         /// Method invoked when associated input action "Visao" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
@@ -502,11 +573,18 @@ public partial class @Input: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnVisao(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "Interacao" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "OlharEsquerda" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
-        void OnInteracao(InputAction.CallbackContext context);
+        void OnOlharEsquerda(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "OlharDireita" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnOlharDireita(InputAction.CallbackContext context);
     }
 }

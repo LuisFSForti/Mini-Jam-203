@@ -34,6 +34,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "Interacao",
+                    "type": "Button",
+                    "id": "5cf261f7-d18f-4cef-9e34-81a5b9319c98",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Visao",
                     "type": "Value",
                     "id": "9ea31bd3-2fd4-482f-8a12-2e2284593d8b",
@@ -43,9 +52,18 @@
                     "initialStateCheck": true
                 },
                 {
-                    "name": "Interacao",
+                    "name": "OlharEsquerda",
                     "type": "Button",
-                    "id": "5cf261f7-d18f-4cef-9e34-81a5b9319c98",
+                    "id": "feb06601-f8e7-4265-9f69-1a21d2af3b8e",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "OlharDireita",
+                    "type": "Button",
+                    "id": "ef294e5a-2b41-44ce-84ab-c8446b4f9575",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -149,6 +167,28 @@
                     "processors": "",
                     "groups": "",
                     "action": "Interacao",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "6d1a1df1-b8b9-4b1c-a7ad-df10cf350642",
+                    "path": "<Keyboard>/q",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "OlharEsquerda",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "a273e0ec-7b93-47c6-a416-e135921c4a73",
+                    "path": "<Keyboard>/e",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "OlharDireita",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
