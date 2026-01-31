@@ -7,5 +7,6 @@ public class BombaDAgua : MonoBehaviour, IInteractable
     public void Interact()
     {
         gameRule.Progresso();
+        enabled = false;
     }
 }
