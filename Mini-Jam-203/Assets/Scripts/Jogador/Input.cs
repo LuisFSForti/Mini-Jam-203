@@ -127,6 +127,15 @@ public partial class @Input: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""Interacao"",
+                    ""type"": ""Button"",
+                    ""id"": ""5cf261f7-d18f-4cef-9e34-81a5b9319c98"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -217,6 +226,17 @@ public partial class @Input: IInputActionCollection2, IDisposable
                     ""action"": ""Visao"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""ed897029-6d6c-4e11-8b81-b714b4a65c34"",
+                    ""path"": ""<Keyboard>/f"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Interacao"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -229,6 +249,7 @@ public partial class @Input: IInputActionCollection2, IDisposable
         m_Player_MoverLento = m_Player.FindAction("MoverLento", throwIfNotFound: true);
         m_Player_MoverRapido = m_Player.FindAction("MoverRapido", throwIfNotFound: true);
         m_Player_Visao = m_Player.FindAction("Visao", throwIfNotFound: true);
+        m_Player_Interacao = m_Player.FindAction("Interacao", throwIfNotFound: true);
     }
 
     ~@Input()
@@ -313,6 +334,7 @@ public partial class @Input: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_MoverLento;
     private readonly InputAction m_Player_MoverRapido;
     private readonly InputAction m_Player_Visao;
+    private readonly InputAction m_Player_Interacao;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -340,6 +362,10 @@ public partial class @Input: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/Visao".
         /// </summary>
         public InputAction @Visao => m_Wrapper.m_Player_Visao;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/Interacao".
+        /// </summary>
+        public InputAction @Interacao => m_Wrapper.m_Player_Interacao;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -378,6 +404,9 @@ public partial class @Input: IInputActionCollection2, IDisposable
             @Visao.started += instance.OnVisao;
             @Visao.performed += instance.OnVisao;
             @Visao.canceled += instance.OnVisao;
+            @Interacao.started += instance.OnInteracao;
+            @Interacao.performed += instance.OnInteracao;
+            @Interacao.canceled += instance.OnInteracao;
         }
 
         /// <summary>
@@ -401,6 +430,9 @@ public partial class @Input: IInputActionCollection2, IDisposable
             @Visao.started -= instance.OnVisao;
             @Visao.performed -= instance.OnVisao;
             @Visao.canceled -= instance.OnVisao;
+            @Interacao.started -= instance.OnInteracao;
+            @Interacao.performed -= instance.OnInteracao;
+            @Interacao.canceled -= instance.OnInteracao;
         }
 
         /// <summary>
@@ -469,5 +501,12 @@ public partial class @Input: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnVisao(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "Interacao" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnInteracao(InputAction.CallbackContext context);
     }
 }
