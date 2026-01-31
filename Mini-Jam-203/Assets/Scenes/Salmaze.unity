@@ -1327,7 +1327,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e2b44b83acb71b47923dc478d6a316f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interacao
-  distanciaInteracao: 4
+  distanciaInteracao: 2.38
   cameraTransform: {fileID: 1088409330}
   indicador: {fileID: 372926782}
 --- !u!1 &1940229343
