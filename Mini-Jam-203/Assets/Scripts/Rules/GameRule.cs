@@ -42,7 +42,7 @@ public class GameRule : MonoBehaviour
     public void UltimaInteracao()
     {
         Debug.Log("Ultima interacao");
-        StartCoroutine(AumentarTemperatura(150));
+        StartCoroutine(AumentarTemperatura(temperaturaFinal));
     }
     
     private IEnumerator AumentarTemperatura(float newTemperatura)

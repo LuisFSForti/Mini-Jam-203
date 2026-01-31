@@ -258,6 +258,17 @@ public partial class @Input: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
+                    ""id"": ""ffa79f74-6b2b-43d0-ba6a-d1888ed019f5"",
+                    ""path"": ""<Mouse>/leftButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Interacao"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
                     ""id"": ""6d1a1df1-b8b9-4b1c-a7ad-df10cf350642"",
                     ""path"": ""<Keyboard>/q"",
                     ""interactions"": """",
