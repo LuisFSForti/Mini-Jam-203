@@ -10,6 +10,7 @@ public class ColliderVitoria : MonoBehaviour
         if (other.gameObject.CompareTag("Player") || other.gameObject.CompareTag("Jogador"))
         {
             Cursor.visible = true;
+            Cursor.lockState = CursorLockMode.None;
             SceneManager.LoadScene("Vitoria");
         }
     }

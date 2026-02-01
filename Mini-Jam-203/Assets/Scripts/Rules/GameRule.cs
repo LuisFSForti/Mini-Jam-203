@@ -53,8 +53,9 @@ public class GameRule : MonoBehaviour
 
     private IEnumerator TemperaturaDeDerrota()
     {
-        yield return new WaitUntil(() => temperaturaAtual >= 120f);
+        yield return new WaitUntil(() => temperaturaAtual >= temperaturaFinal);
         Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
         SceneManager.LoadScene("Derrota");
     }
     

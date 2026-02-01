@@ -76,6 +76,7 @@ public class Movimento : MonoBehaviour
         if (other.gameObject.CompareTag("Guarda"))
         {
             Cursor.visible = true;
+            Cursor.lockState = CursorLockMode.None;
             SceneManager.LoadScene("Pego");
         }
     }
