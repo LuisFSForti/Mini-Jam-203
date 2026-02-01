@@ -11,6 +11,15 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/InGame/MainMenu.unity
     guid: 43af25275e495f74cb576754379ac8c8
+  - enabled: 1
+    path: Assets/Scenes/InGame/Derrota.unity
+    guid: 5f79cf7c99d3465469fd57fd976ef747
+  - enabled: 1
+    path: Assets/Scenes/InGame/Pego.unity
+    guid: e586c7698f3dfe447891abd3d9af8d9d
+  - enabled: 1
+    path: Assets/Scenes/InGame/Vitoria.unity
+    guid: 239a4ea3331e3214194e5e0c5abd940f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
