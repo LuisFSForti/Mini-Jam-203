@@ -18,8 +18,8 @@ TagManager:
   - 
   - 
   - 
-  - 
-  - 
+  - Player
+  - Guarda
   - 
   - 
   - 
@@ -31,8 +31,8 @@ TagManager:
   - 
   - 
   - Piso
-  - 
-  - 
+  - Parede
+  - ParedeBloqueiaSom
   - 
   - 
   - 
