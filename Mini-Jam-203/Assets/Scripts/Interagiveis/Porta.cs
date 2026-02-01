@@ -9,11 +9,15 @@ public class Porta : MonoBehaviour, IInteractable
     [SerializeField] private List<float> angulosAbertura; // Ângulo alvo para cada porta
     [SerializeField] private float forcaMola = 10f;
     [SerializeField] private float damperMola = 3f;
+    [SerializeField] private AudioClip openClip;
+    [SerializeField] private AudioClip closingClip;
+    [SerializeField] private AudioSource audioSource;
     
     private bool estaAberta = false;
 
     void Start()
     {
+        audioSource = GetComponent<AudioSource>();
         dobradicas.Add(GetComponent<HingeJoint>());
         // Configurar todas as dobradiças para usar Spring
         foreach (var hinge in dobradicas)
@@ -35,6 +39,16 @@ public class Porta : MonoBehaviour, IInteractable
     public void Interact()
     {
         estaAberta = !estaAberta;
+
+        if (estaAberta)
+        {
+            audioSource.clip = openClip;
+        }
+        else
+        {
+            audioSource.clip = closingClip;
+        }
+        audioSource.Play();
         
         for (int i = 0; i < dobradicas.Count; i++)
         {
