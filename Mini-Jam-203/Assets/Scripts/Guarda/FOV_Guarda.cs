@@ -16,6 +16,8 @@ public class FOV_Guarda : MonoBehaviour
 
     [SerializeField] private LayerMask _layers;
 
+    [SerializeField] private float _distanciaAviso;
+
     private float _distanciaMax, _prodEscalarAngulo, _intervaloAnalises, _tempoSemAnalise;
     private bool _jogadorNaArea;
 
@@ -42,7 +44,7 @@ public class FOV_Guarda : MonoBehaviour
 
     void Start()
     {
-        _distanciaMax = this.gameObject.GetComponent<SphereCollider>().radius;
+        _distanciaMax = this.gameObject.GetComponent<SphereCollider>().radius * this.transform.localScale.y;
 
         //Para não calcular acos futuramente, salva o limite do FOV em forma de cosseno
         _prodEscalarAngulo = Mathf.Cos(Mathf.Deg2Rad * _anguloFOV / 2f);
@@ -50,7 +52,7 @@ public class FOV_Guarda : MonoBehaviour
         _intervaloAnalises = 1f / _analisesPorSegundo;
         _tempoSemAnalise = 0f;
 
-        EventPlayerVisto.JogadorVistoEvento.AddListener((Transform jogador, float tempo) => {
+        EventPlayerVisto.JogadorVistoEvento.AddListener((Transform jogador, float distanciaAviso, float tempo) => {
             this._ultimoAviso = Time.time;
         });
         _ultimoAviso = Time.time;
@@ -94,7 +96,7 @@ public class FOV_Guarda : MonoBehaviour
         if (_ultimoAviso + EventPlayerVisto.IntervaloAvisos <= Time.time)
         {
             Debug.Log("ATUALIZANDO POSICAO");
-            EventPlayerVisto.JogadorVistoEvento.Invoke(jogador, EventPlayerVisto.IntervaloAvisos);
+            EventPlayerVisto.JogadorVistoEvento.Invoke(jogador, _distanciaAviso * this.transform.localScale.y, EventPlayerVisto.IntervaloAvisos);
         }
     }
 }
