@@ -7,6 +7,6 @@ public class Gerador : MonoBehaviour, IInteractable
     public void Interact()
     {
         gameRule.Progresso();
-        enabled = false;
+        Destroy(this);
     }
 }

@@ -15,6 +15,9 @@ public class GameRule : MonoBehaviour
     [SerializeField] private List<Color> colors;
     private int _count = 0;
 
+    [SerializeField] private GameObject endingCollider;
+    [SerializeField] private GameObject endingText;
+
     void Start()
     {
         temperaturaAtual = temperaturaInicial;
@@ -25,7 +28,7 @@ public class GameRule : MonoBehaviour
 
     void Update()
     {
-        temperaturaText.text = $"Temperatura dos servidores: {temperaturaAtual.ToString("F1")}\u00b0C";
+        temperaturaText.text = $"Server temperature: {temperaturaAtual.ToString("F1")}\u00b0C";
     }
     
     public void Progresso()
@@ -42,13 +45,17 @@ public class GameRule : MonoBehaviour
 
     public void UltimaInteracao()
     {
-        Debug.Log("Ultima interacao");
+        endingCollider.SetActive(true);
+        endingText.SetActive(true);
         StartCoroutine(AumentarTemperatura(temperaturaFinal + 1));
+        StartCoroutine(TemperaturaDeDerrota());
     }
 
     private IEnumerator TemperaturaDeDerrota()
     {
-        yield return new WaitUntil(() => temperaturaAtual >= 120f);
+        yield return new WaitUntil(() => temperaturaAtual >= temperaturaFinal);
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
         SceneManager.LoadScene("Derrota");
     }
     
