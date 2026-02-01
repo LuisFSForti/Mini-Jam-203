@@ -19,6 +19,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: Server Rack
     second: {fileID: 2100000, guid: 07477509af3fb7b49a3a39c80a333103, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Walls Texture
+    second: {fileID: 2100000, guid: 80290b04eda4c264b8f9a1ab58c117b1, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
