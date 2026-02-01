@@ -42,7 +42,7 @@ public class FOV_Guarda : MonoBehaviour
 
     void Start()
     {
-        _distanciaMax = this.gameObject.GetComponent<SphereCollider>().radius;
+        _distanciaMax = this.gameObject.GetComponent<SphereCollider>().radius * this.transform.localScale.y;
 
         //Para não calcular acos futuramente, salva o limite do FOV em forma de cosseno
         _prodEscalarAngulo = Mathf.Cos(Mathf.Deg2Rad * _anguloFOV / 2f);

@@ -15,7 +15,7 @@ public class Pathfinding_Guarda : MonoBehaviour
 
     [Serializable] private class ConfiguracoesMovimento
     {
-        public float AtualizacoesPorSegundo, Velocidade, Aceleracao;
+        public float AtualizacoesPorSegundo, Velocidade, Aceleracao, VelocidadeAngular;
     }
 
     [SerializeField] private List<Transform> _posicoes;
@@ -57,7 +57,7 @@ public class Pathfinding_Guarda : MonoBehaviour
             {
                 case EstadosGuarda.Calmo:
                 case EstadosGuarda.Alerta:
-                        if (Vector3.Distance(this.transform.position, _alvoAtual.position) <= 1f)
+                        if (Vector3.Distance(this.transform.position, _alvoAtual.position) <= 1f + this.transform.localScale.y/2f)
                         {
                             _posicaoAtual++;
                             _posicaoAtual %= _posicoes.Count;
@@ -87,27 +87,35 @@ public class Pathfinding_Guarda : MonoBehaviour
 
     private void TrocarEstado(EstadosGuarda estado)
     {
+        float escala = this.transform.localScale.x;
+
         switch (estado)
         {
             case EstadosGuarda.Calmo:
                 _intervaloAtualizacoes = 1f/_movimentoCalmo.AtualizacoesPorSegundo;
 
-                _agente.speed = _movimentoCalmo.Velocidade;
-                _agente.acceleration = _movimentoCalmo.Aceleracao;
+                _agente.speed = _movimentoCalmo.Velocidade * escala;
+                _agente.acceleration = _movimentoCalmo.Aceleracao * escala;
+
+                _agente.angularSpeed = _movimentoCalmo.VelocidadeAngular * escala;
 
                 break;
             case EstadosGuarda.Alerta:
                 _intervaloAtualizacoes = 1f/_movimentoAlerta.AtualizacoesPorSegundo;
 
-                _agente.speed = _movimentoAlerta.Velocidade;
-                _agente.acceleration = _movimentoAlerta.Aceleracao;
+                _agente.speed = _movimentoAlerta.Velocidade * escala;
+                _agente.acceleration = _movimentoAlerta.Aceleracao * escala;
+
+                _agente.angularSpeed = _movimentoAlerta.VelocidadeAngular * escala;
 
                 break;
             case EstadosGuarda.Perseguindo:
                 _intervaloAtualizacoes = 1f/_movimentoPerseguindo.AtualizacoesPorSegundo;
 
-                _agente.speed = _movimentoPerseguindo.Velocidade;
-                _agente.acceleration = _movimentoPerseguindo.Aceleracao;
+                _agente.speed = _movimentoPerseguindo.Velocidade * escala;
+                _agente.acceleration = _movimentoPerseguindo.Aceleracao * escala;
+
+                _agente.angularSpeed = _movimentoPerseguindo.VelocidadeAngular * escala;
 
                 break;
             default:
@@ -120,7 +128,7 @@ public class Pathfinding_Guarda : MonoBehaviour
 
     private void JogadorVisto(Transform posicaoJogador, float tempoPerseguicao)
     {
-        if (Vector3.Distance(this.transform.position, posicaoJogador.position) >= _distanciaAviso)
+        if (Vector3.Distance(this.transform.position, posicaoJogador.position) >= _distanciaAviso * this.transform.localScale.y)
             return;
 
         _alvoAtual = posicaoJogador;
