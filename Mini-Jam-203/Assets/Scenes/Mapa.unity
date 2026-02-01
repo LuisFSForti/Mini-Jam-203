@@ -34008,6 +34008,34 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 966138329591982805, guid: 9ba45e0a031781d4ab97171dd988b06d, type: 3}
+      propertyPath: m_Size.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 966138329591982805, guid: 9ba45e0a031781d4ab97171dd988b06d, type: 3}
+      propertyPath: m_Size.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 966138329591982805, guid: 9ba45e0a031781d4ab97171dd988b06d, type: 3}
+      propertyPath: m_Size.z
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 966138329591982805, guid: 9ba45e0a031781d4ab97171dd988b06d, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 966138329591982805, guid: 9ba45e0a031781d4ab97171dd988b06d, type: 3}
+      propertyPath: m_Center.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 966138329591982805, guid: 9ba45e0a031781d4ab97171dd988b06d, type: 3}
+      propertyPath: m_Center.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 966138329591982805, guid: 9ba45e0a031781d4ab97171dd988b06d, type: 3}
+      propertyPath: m_Center.z
+      value: 0.75
+      objectReference: {fileID: 0}
     - target: {fileID: 1017458975446837270, guid: 9ba45e0a031781d4ab97171dd988b06d, type: 3}
       propertyPath: angulo
       value: 22
@@ -34015,6 +34043,10 @@ PrefabInstance:
     - target: {fileID: 1017458975446837270, guid: 9ba45e0a031781d4ab97171dd988b06d, type: 3}
       propertyPath: offset
       value: 2.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1017458975446837270, guid: 9ba45e0a031781d4ab97171dd988b06d, type: 3}
+      propertyPath: sensibilidade
+      value: 0.3
       objectReference: {fileID: 0}
     - target: {fileID: 1680225563180094604, guid: 9ba45e0a031781d4ab97171dd988b06d, type: 3}
       propertyPath: indicador
@@ -34026,27 +34058,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2190316848435535423, guid: 9ba45e0a031781d4ab97171dd988b06d, type: 3}
       propertyPath: velocidadeLento
-      value: 8
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 2190316848435535423, guid: 9ba45e0a031781d4ab97171dd988b06d, type: 3}
       propertyPath: velocidadeNormal
-      value: 16
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 2190316848435535423, guid: 9ba45e0a031781d4ab97171dd988b06d, type: 3}
       propertyPath: velocidadeRapido
-      value: 30
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 2304360232638713511, guid: 9ba45e0a031781d4ab97171dd988b06d, type: 3}
       propertyPath: m_LocalScale.x
-      value: 2.19
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2304360232638713511, guid: 9ba45e0a031781d4ab97171dd988b06d, type: 3}
       propertyPath: m_LocalScale.y
-      value: 9.9
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 2304360232638713511, guid: 9ba45e0a031781d4ab97171dd988b06d, type: 3}
       propertyPath: m_LocalScale.z
-      value: 2.19
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2304360232638713511, guid: 9ba45e0a031781d4ab97171dd988b06d, type: 3}
       propertyPath: m_LocalPosition.x
@@ -34159,6 +34191,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6886980117405854180, guid: 9ba45e0a031781d4ab97171dd988b06d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 675150721}
+    - targetCorrespondingSourceObject: {fileID: 2371269044106049202, guid: 9ba45e0a031781d4ab97171dd988b06d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1246655869}
   m_SourcePrefab: {fileID: 100100000, guid: 9ba45e0a031781d4ab97171dd988b06d, type: 3}
 --- !u!65 &833764220
 BoxCollider:
@@ -41794,6 +41829,31 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 3.3078651, y: 15.343513, z: 3.3078613}
   m_Center: {x: -0.01463598, y: 0.0015859604, z: -1.25110215e-33}
+--- !u!1 &1246655864 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2371269044106049202, guid: 9ba45e0a031781d4ab97171dd988b06d, type: 3}
+  m_PrefabInstance: {fileID: 833163987}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1246655869
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1246655864}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c20dcebbfd4a3e64f8054855ebe5cf51, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicaFundo
+  _intro: {fileID: 8300000, guid: 18641c4eac5f9b2409c13f1617365b6d, type: 3}
+  _musicaCalma: {fileID: 8300000, guid: 43325f62d8b90554a810456e01bbe4aa, type: 3}
+  _musicaAlerta: {fileID: 8300000, guid: 0a0d874dddcd1b0478a943e02a768ba1, type: 3}
+  _musicaPerseguicao: {fileID: 8300000, guid: 23034d82ad8217b41a21e2d1d3625840, type: 3}
+  _volumeIntroPerseguicao: 0.075
+  _volumeCalmoAlerta: 0.075
+  _tempoFadeOut: 5
+  _tempoExtraPerseguicao: 7
 --- !u!65 &1246911621
 BoxCollider:
   m_ObjectHideFlags: 0

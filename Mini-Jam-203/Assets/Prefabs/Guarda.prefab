@@ -202,17 +202,17 @@ MonoBehaviour:
   _tempoProcura: 2
   _movimentoCalmo:
     AtualizacoesPorSegundo: 2
-    Velocidade: 3.5
+    Velocidade: 1
     Aceleracao: 100
     VelocidadeAngular: 120
   _movimentoAlerta:
     AtualizacoesPorSegundo: 6
-    Velocidade: 5
+    Velocidade: 3
     Aceleracao: 100
     VelocidadeAngular: 160
   _movimentoPerseguindo:
     AtualizacoesPorSegundo: 10
-    Velocidade: 10
+    Velocidade: 5
     Aceleracao: 100
     VelocidadeAngular: 200
 --- !u!114 &-4025209904365582029

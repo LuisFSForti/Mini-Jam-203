@@ -41,7 +41,7 @@ public class Movimento : MonoBehaviour
         if (direcao.magnitude > 1f)
             direcao.Normalize();
         
-        rb.linearVelocity = new Vector3(direcao.x, rb.linearVelocity.y, direcao.z) * VelocidadeAtual();
+        rb.linearVelocity = new Vector3(direcao.x, rb.linearVelocity.y, direcao.z) * VelocidadeAtual() * this.transform.localScale.y;
     }
 
     float VelocidadeAtual()
