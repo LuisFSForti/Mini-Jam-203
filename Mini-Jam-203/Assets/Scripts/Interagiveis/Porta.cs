@@ -4,68 +4,55 @@ using UnityEngine;
 
 public class Porta : MonoBehaviour, IInteractable
 {
-    [Header("Portas")]
-    [SerializeField] private List<Transform> portas = new List<Transform>();
-    [SerializeField] private List<Vector3> angulosRotacao;
-    [SerializeField] private float velocidadeAbertura = 2f;
+    [Header("Configuração")]
+    [SerializeField] private List<HingeJoint> dobradicas;
+    [SerializeField] private List<float> angulosAbertura; // Ângulo alvo para cada porta
+    [SerializeField] private float forcaMola = 10f;
+    [SerializeField] private float damperMola = 3f;
     
-    private List<Quaternion> rotacoesIniciais;
-    private List<Quaternion> rotacoesAbertas;
-    private bool portasAbertas = false;
-    private bool emMovimento = false;
-    
+    private bool estaAberta = false;
+
     void Start()
     {
-        portas.Add(GetComponent<Transform>());
-        rotacoesIniciais = new List<Quaternion>();
-        rotacoesAbertas = new List<Quaternion>();
-        
-        for (int i = 0; i < portas.Count; i++)
+        // Configurar todas as dobradiças para usar Spring
+        foreach (var hinge in dobradicas)
         {
-            if (portas[i] != null)
+            if (hinge != null)
             {
-                rotacoesIniciais.Add(portas[i].rotation);
+                hinge.useSpring = true;
                 
-                Quaternion rotacaoAberta = portas[i].rotation * Quaternion.Euler(angulosRotacao[i]);
-                rotacoesAbertas.Add(rotacaoAberta);
+                JointSpring spring = hinge.spring;
+                spring.spring = forcaMola;
+                spring.damper = damperMola;
+                spring.targetPosition = 0f; // Começa fechada (ângulo 0)
+                
+                hinge.spring = spring;
             }
-        }
-    }
-    
-    public void Interact()
-    {
-        if (!emMovimento)
-        {
-            StartCoroutine(AnimarPortas());
         }
     }
 
-    private IEnumerator AnimarPortas()
+    public void Interact()
     {
-        emMovimento = true;
+        estaAberta = !estaAberta;
         
-        // Alternar estado
-        portasAbertas = !portasAbertas;
-        
-        float progresso = 0f;
-        
-        while (progresso < 1f)
+        for (int i = 0; i < dobradicas.Count; i++)
         {
-            progresso += Time.deltaTime * velocidadeAbertura;
-            
-            for (int i = 0; i < portas.Count; i++)
+            if (dobradicas[i] != null)
             {
-                if (portas[i] != null)
+                // Definir novo alvo: ângulo de abertura ou 0 (fechada)
+                float anguloAlvo = estaAberta ? angulosAbertura[i] : 0f;
+                
+                // Aplicar ao spring
+                JointSpring spring = dobradicas[i].spring;
+                spring.targetPosition = anguloAlvo;
+                dobradicas[i].spring = spring;
+                
+                // Acordar o rigidbody para garantir que a física reaja
+                if (dobradicas[i].GetComponent<Rigidbody>())
                 {
-                    Quaternion inicio = portasAbertas ? rotacoesIniciais[i] : rotacoesAbertas[i];
-                    Quaternion fim = portasAbertas ? rotacoesAbertas[i] : rotacoesIniciais[i];
-                    
-                    portas[i].rotation = Quaternion.Lerp(inicio, fim, progresso);
+                    dobradicas[i].GetComponent<Rigidbody>().WakeUp();
                 }
             }
-            
-            yield return null;
         }
-        emMovimento = false;
     }
 }
