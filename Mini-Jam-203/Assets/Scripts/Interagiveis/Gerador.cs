@@ -7,24 +7,28 @@ public class Gerador : MonoBehaviour, IInteractable
     [SerializeField] private AudioClip loopNormalAudio;
     [SerializeField] private AudioClip loopBrokenAudio;
     [SerializeField] private AudioClip turnAudio;
-    [SerializeField] private AudioSource audioSourceNormal;
-    [SerializeField] private AudioSource audioSourceBroken;
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioSource audioSourceTroca;
 
     private void Start()
     {
-        audioSourceNormal.clip = loopNormalAudio;
-        audioSourceNormal.loop = true;
-        audioSourceNormal.Play();
+        audioSource.clip = loopNormalAudio;
+        audioSource.loop = true;
+
+        audioSourceTroca.loop = false;
+        audioSourceTroca.clip = turnAudio;
+
+        audioSource.Play();
     }
 
     public void Interact()
     {
-        audioSourceNormal.loop = false;
-        audioSourceNormal.clip = turnAudio;
-        audioSourceBroken.loop = true;
-        audioSourceBroken.clip = loopBrokenAudio;
-        audioSourceNormal.Play();
-        audioSourceBroken.PlayScheduled(turnAudio.length);
+        audioSourceTroca.Play();
+
+        audioSource.Stop();
+        audioSource.loop = true;
+        audioSource.clip = loopBrokenAudio;
+        audioSource.PlayScheduled(AudioSettings.dspTime + turnAudio.length);
             
         gameRule.Progresso();
         Destroy(this);

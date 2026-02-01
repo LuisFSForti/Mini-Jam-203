@@ -12,7 +12,8 @@ GameObject:
   - component: {fileID: 9215867252572919960}
   - component: {fileID: 741266360346417870}
   - component: {fileID: 1830295316990250760}
-  m_Layer: 0
+  - component: {fileID: 3329692765257674792}
+  m_Layer: 10
   m_Name: Main Camera
   m_TagString: MainCamera
   m_Icon: {fileID: 0}
@@ -27,13 +28,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2371269044106049202}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.101229906, y: 0, z: 0, w: 0.9948631}
-  m_LocalPosition: {x: 0, y: 1.07, z: 0.46}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.03, y: 0.54, z: 0.82}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2304360232638713511}
-  m_LocalEulerAnglesHint: {x: 11.62, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!20 &9215867252572919960
 Camera:
   m_ObjectHideFlags: 0
@@ -137,6 +138,26 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &3329692765257674792
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2371269044106049202}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c20dcebbfd4a3e64f8054855ebe5cf51, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicaFundo
+  _intro: {fileID: 8300000, guid: 18641c4eac5f9b2409c13f1617365b6d, type: 3}
+  _musicaCalma: {fileID: 8300000, guid: 43325f62d8b90554a810456e01bbe4aa, type: 3}
+  _musicaAlerta: {fileID: 8300000, guid: 0a0d874dddcd1b0478a943e02a768ba1, type: 3}
+  _musicaPerseguicao: {fileID: 8300000, guid: 23034d82ad8217b41a21e2d1d3625840, type: 3}
+  _volumeIntroPerseguicao: 0.075
+  _volumeCalmoAlerta: 0.075
+  _tempoFadeOut: 4
+  _tempoExtraPerseguicao: 7
 --- !u!1 &6886980117405854180
 GameObject:
   m_ObjectHideFlags: 0
@@ -154,9 +175,10 @@ GameObject:
   - component: {fileID: 2190316848435535423}
   - component: {fileID: 1017458975446837270}
   - component: {fileID: 1680225563180094604}
-  m_Layer: 0
+  - component: {fileID: 8359847234127202783}
+  m_Layer: 10
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Jogador
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -171,7 +193,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: -0.21260402, z: 0, w: 0.9771384}
   m_LocalPosition: {x: -13.4, y: 0.53, z: -9}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2, y: 12, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5584243857281470500}
@@ -252,8 +274,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.2795258, y: 1.8090978, z: 1.5216495}
-  m_Center: {x: -0.01839155, y: 0.40455154, z: 0.09817993}
+  m_Size: {x: 1, y: 1, z: 1.8}
+  m_Center: {x: 0, y: 0, z: 0.4}
 --- !u!54 &1765712342169127592
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -323,11 +345,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a334f216809197748970963a1f7f60b4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Movimento
-  velocidadeLento: 2
+  velocidadeLento: 0.5
   somEmitidoLentol: 0
-  velocidadeNormal: 4
+  velocidadeNormal: 1
   somEmitidoNormal: 0
-  velocidadeRapido: 8
+  velocidadeRapido: 3
   somEmitidoRapido: 0
   somSendoEmitido: 1
 --- !u!114 &1017458975446837270
@@ -342,10 +364,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23a315f2ec611de45b8d6fffcb1cf596, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Camera
-  sensibilidade: 1
+  sensibilidade: 0.4
   cameraTransform: {fileID: 5584243857281470500}
-  angulo: 20
-  offset: 0.6
+  angulo: 22
+  offset: 2.1
   velocidade: 5
 --- !u!114 &1680225563180094604
 MonoBehaviour:
@@ -359,6 +381,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e2b44b83acb71b47923dc478d6a316f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interacao
-  distanciaInteracao: 2.38
+  distanciaInteracao: 12
   cameraTransform: {fileID: 5584243857281470500}
   indicador: {fileID: 0}
+  layers:
+    serializedVersion: 2
+    m_Bits: 46139415
+--- !u!114 &8359847234127202783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6886980117405854180}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee819f8b53f803f4eb6b587e68152cb9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReferenciaJogador
