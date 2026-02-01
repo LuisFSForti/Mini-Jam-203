@@ -143,6 +143,7 @@ GameObject:
   - component: {fileID: 6242473692057335559}
   - component: {fileID: 7469094259307525636}
   - component: {fileID: 4382017858133107412}
+  - component: {fileID: 6040710318988348005}
   - component: {fileID: -4025209904365582029}
   - component: {fileID: 3666019056930070438}
   - component: {fileID: 2126923263366030612}
@@ -343,6 +344,21 @@ MonoBehaviour:
     Velocidade: 5
     Aceleracao: 100
     VelocidadeAngular: 200
+--- !u!114 &6040710318988348005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9158327218027423185}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e412ccf53811a7847b994bbc6aa4a060, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChutarPorta
+  _layerPorta:
+    serializedVersion: 2
+    m_Bits: 33554432
 --- !u!114 &-4025209904365582029
 MonoBehaviour:
   m_ObjectHideFlags: 0
