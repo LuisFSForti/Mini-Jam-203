@@ -44,6 +44,7 @@ public class GameRule : MonoBehaviour
     {
         Debug.Log("Ultima interacao");
         StartCoroutine(AumentarTemperatura(temperaturaFinal + 1));
+        StartCoroutine(TemperaturaDeDerrota());
     }
 
     private IEnumerator TemperaturaDeDerrota()

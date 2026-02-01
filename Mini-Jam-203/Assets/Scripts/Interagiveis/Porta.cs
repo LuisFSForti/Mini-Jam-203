@@ -14,6 +14,7 @@ public class Porta : MonoBehaviour, IInteractable
 
     void Start()
     {
+        dobradicas.Add(GetComponent<HingeJoint>());
         // Configurar todas as dobradiças para usar Spring
         foreach (var hinge in dobradicas)
         {
