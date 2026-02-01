@@ -6,6 +6,7 @@ public class Interacao : MonoBehaviour
     [SerializeField] private float distanciaInteracao;
     [SerializeField] private Transform cameraTransform;
     [SerializeField] private GameObject indicador;
+    [SerializeField] private LayerMask layers;
     
     private PlayerInput _playerInput;
     private InputAction _interacaoAction;
@@ -24,7 +25,7 @@ public class Interacao : MonoBehaviour
         Ray ray = new Ray(cameraTransform.position, cameraTransform.forward);
         RaycastHit hit;
         
-        if (Physics.Raycast(ray, out hit, distanciaInteracao))
+        if (Physics.Raycast(ray, out hit, distanciaInteracao, layers))
         {
             IInteractable interactable = hit.collider.GetComponent<IInteractable>();
             
@@ -43,7 +44,7 @@ public class Interacao : MonoBehaviour
         Ray ray = new Ray(cameraTransform.position, cameraTransform.forward);
         RaycastHit hit;
         
-        if (Physics.Raycast(ray, out hit, distanciaInteracao))
+        if (Physics.Raycast(ray, out hit, distanciaInteracao, layers))
         {
             IInteractable interactable = hit.collider.GetComponent<IInteractable>();
             

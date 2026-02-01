@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/Scenes/InGame/MainMenu.unity
     guid: 43af25275e495f74cb576754379ac8c8
   - enabled: 1
+    path: Assets/Scenes/InGame/Mapa.unity
+    guid: 211ebe8ff3b776a4f95a0551fc19c93e
+  - enabled: 1
     path: Assets/Scenes/InGame/Derrota.unity
     guid: 5f79cf7c99d3465469fd57fd976ef747
   - enabled: 1

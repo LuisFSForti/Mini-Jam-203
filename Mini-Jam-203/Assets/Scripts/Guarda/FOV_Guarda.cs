@@ -95,7 +95,6 @@ public class FOV_Guarda : MonoBehaviour
     {
         if (_ultimoAviso + EventPlayerVisto.IntervaloAvisos <= Time.time)
         {
-            Debug.Log("ATUALIZANDO POSICAO");
             EventPlayerVisto.JogadorVistoEvento.Invoke(jogador, _distanciaAviso * this.transform.localScale.y, EventPlayerVisto.IntervaloAvisos);
         }
     }
