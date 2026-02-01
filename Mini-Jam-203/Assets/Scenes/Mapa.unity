@@ -55092,14 +55092,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1607136958}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -208.7, y: 15.38, z: 105.9}
+  m_LocalRotation: {x: -0, y: 0.7071053, z: -0, w: 0.7071084}
+  m_LocalPosition: {x: -207.6, y: 15.38, z: 35.8}
   m_LocalScale: {x: 6, y: 12, z: 6}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 796420607}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!114 &1607136963
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -57339,6 +57339,74 @@ PrefabInstance:
     - target: {fileID: 4382017858133107412, guid: d0c0275ca45b8204f8a6e530139cfeaf, type: 3}
       propertyPath: _movimentoPerseguindo.Aceleracao
       value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 5009101073082217908, guid: d0c0275ca45b8204f8a6e530139cfeaf, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5009101073082217908, guid: d0c0275ca45b8204f8a6e530139cfeaf, type: 3}
+      propertyPath: m_Range
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 5009101073082217908, guid: d0c0275ca45b8204f8a6e530139cfeaf, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5009101073082217908, guid: d0c0275ca45b8204f8a6e530139cfeaf, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5009101073082217908, guid: d0c0275ca45b8204f8a6e530139cfeaf, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5009101073082217908, guid: d0c0275ca45b8204f8a6e530139cfeaf, type: 3}
+      propertyPath: m_Intensity
+      value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 5009101073082217908, guid: d0c0275ca45b8204f8a6e530139cfeaf, type: 3}
+      propertyPath: m_SpotAngle
+      value: 126.27133
+      objectReference: {fileID: 0}
+    - target: {fileID: 5009101073082217908, guid: d0c0275ca45b8204f8a6e530139cfeaf, type: 3}
+      propertyPath: m_InnerSpotAngle
+      value: 44.53076
+      objectReference: {fileID: 0}
+    - target: {fileID: 5009101073082217908, guid: d0c0275ca45b8204f8a6e530139cfeaf, type: 3}
+      propertyPath: m_BoundingSphereOverride.y
+      value: 3.4e-44
+      objectReference: {fileID: 0}
+    - target: {fileID: 7219871642688625273, guid: d0c0275ca45b8204f8a6e530139cfeaf, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7219871642688625273, guid: d0c0275ca45b8204f8a6e530139cfeaf, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7219871642688625273, guid: d0c0275ca45b8204f8a6e530139cfeaf, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 7219871642688625273, guid: d0c0275ca45b8204f8a6e530139cfeaf, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7219871642688625273, guid: d0c0275ca45b8204f8a6e530139cfeaf, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7219871642688625273, guid: d0c0275ca45b8204f8a6e530139cfeaf, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7219871642688625273, guid: d0c0275ca45b8204f8a6e530139cfeaf, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7219871642688625273, guid: d0c0275ca45b8204f8a6e530139cfeaf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 90
       objectReference: {fileID: 0}
     - target: {fileID: 7469094259307525636, guid: d0c0275ca45b8204f8a6e530139cfeaf, type: 3}
       propertyPath: _distanciaAviso
