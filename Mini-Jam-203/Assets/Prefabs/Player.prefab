@@ -29,7 +29,7 @@ Transform:
   m_GameObject: {fileID: 2371269044106049202}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.03, y: 0.54, z: 0.82}
+  m_LocalPosition: {x: 0, y: 0.54, z: 0.82}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -365,7 +365,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23a315f2ec611de45b8d6fffcb1cf596, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Camera
-  sensibilidade: 0.5
+  sensibilidade: 0.3
   cameraTransform: {fileID: 5584243857281470500}
   angulo: 22
   offset: 2.1
@@ -422,7 +422,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ebc99bdc0f64dc043bb26e6b40bdc5b8, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.3554859
+      value: -1.27
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ebc99bdc0f64dc043bb26e6b40bdc5b8, type: 3}
       propertyPath: m_LocalPosition.y
