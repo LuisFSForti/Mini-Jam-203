@@ -2,6 +2,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.SceneManagement;
 
 public class GameRule : MonoBehaviour
 {
@@ -42,7 +43,13 @@ public class GameRule : MonoBehaviour
     public void UltimaInteracao()
     {
         Debug.Log("Ultima interacao");
-        StartCoroutine(AumentarTemperatura(temperaturaFinal));
+        StartCoroutine(AumentarTemperatura(temperaturaFinal + 1));
+    }
+
+    private IEnumerator TemperaturaDeDerrota()
+    {
+        yield return new WaitUntil(() => temperaturaAtual >= 120f);
+        SceneManager.LoadScene("Derrota");
     }
     
     private IEnumerator AumentarTemperatura(float newTemperatura)
